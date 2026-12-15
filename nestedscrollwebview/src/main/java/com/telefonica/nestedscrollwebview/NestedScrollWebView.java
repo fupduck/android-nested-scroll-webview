@@ -464,6 +464,7 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
     public void computeScroll() {
 
         if (mScroller.isFinished()) {
+            super.computeScroll();
             return;
         }
 
