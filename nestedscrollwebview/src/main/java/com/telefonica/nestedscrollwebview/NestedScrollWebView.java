@@ -892,7 +892,7 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
             int maxOverScrollY,
             boolean isTouchEvent
     ) {
-        if (!mIsBeingDragged) {
+        if (!mIsBeingDragged && mScroller.isFinished()) {
             overScrollByCompat(
                     deltaX,
                     deltaY,
