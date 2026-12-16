@@ -1052,13 +1052,18 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
 
     private boolean isCalledDirectlyByChromium() {
         final StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
-        if (stackTrace.length <= 4) {
-            return false;
+        final String selfClassName = NestedScrollWebView.class.getName();
+        for (int i = 0; i < stackTrace.length - 1; i++) {
+            final StackTraceElement frame = stackTrace[i];
+            if (selfClassName.equals(frame.getClassName())
+                    && "getLocationInWindow".equals(frame.getMethodName())) {
+                final String caller = stackTrace[i + 1].getClassName();
+                return caller.startsWith("WV.")
+                        || caller.startsWith("org.chromium.")
+                        || caller.startsWith("com.android.webview.");
+            }
         }
-        final String caller = stackTrace[4].getClassName();
-        return caller.startsWith("WV.")
-                || caller.startsWith("org.chromium.")
-                || caller.startsWith("com.android.webview.");
+        return false;
     }
 
     @Override
