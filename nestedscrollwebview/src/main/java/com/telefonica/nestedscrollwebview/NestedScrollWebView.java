@@ -24,6 +24,7 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
+import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewParent;
 import android.webkit.WebView;
@@ -1027,6 +1028,37 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         coordinatorLayoutChildHelper.onViewAttached(this);
+    }
+
+    @Override
+    public void getLocationInWindow(@NonNull int[] outLocation) {
+        super.getLocationInWindow(outLocation);
+        final int maxTop = getMaxTopWithoutWindowBottomOverhang();
+        if (isOverhangingWindowBottom(outLocation[1], maxTop) && isCalledDirectlyByChromium()) {
+            outLocation[1] = maxTop;
+        }
+    }
+
+    private boolean isOverhangingWindowBottom(int topInWindow, int maxTop) {
+        return maxTop >= 0 && topInWindow > maxTop;
+    }
+
+    private int getMaxTopWithoutWindowBottomOverhang() {
+        final View rootView = getRootView();
+        return (getHeight() > 0 && rootView != null && rootView.getHeight() > 0)
+                ? Math.max(0, rootView.getHeight() - getHeight())
+                : -1;
+    }
+
+    private boolean isCalledDirectlyByChromium() {
+        final StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
+        if (stackTrace.length <= 4) {
+            return false;
+        }
+        final String caller = stackTrace[4].getClassName();
+        return caller.startsWith("WV.")
+                || caller.startsWith("org.chromium.")
+                || caller.startsWith("com.android.webview.");
     }
 
     @Override
