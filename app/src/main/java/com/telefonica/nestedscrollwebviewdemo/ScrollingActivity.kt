@@ -34,16 +34,6 @@ class ScrollingActivity : AppCompatActivity() {
             HideViewOnScrollBehavior.EDGE_BOTTOM
         )
         binding.bottomFab.apply {
-            val initialBottomMargin = (layoutParams as ViewGroup.MarginLayoutParams).bottomMargin
-            ViewCompat.setOnApplyWindowInsetsListener(this) { view, windowInsets ->
-                val insets = windowInsets.getInsets(
-                    WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
-                )
-                view.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                    bottomMargin = initialBottomMargin + insets.bottom
-                }
-                windowInsets
-            }
             setOnClickListener {
                 binding.webView.evaluateJavascript(
                     "document.body.classList.toggle('expanded');",

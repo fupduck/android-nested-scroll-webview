@@ -53,10 +53,9 @@
         android:id="@+id/bottom_fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
         android:layout_marginBottom="@dimen/fab_margin"
         android:layout_marginEnd="@dimen/fab_margin"
-        app:layout_anchor="@id/webView"
-        app:layout_anchorGravity="bottom|end"
         app:layout_behavior="com.google.android.material.behavior.HideViewOnScrollBehavior"
         android:text="@string/fab_toggle_webview_width"
         />
