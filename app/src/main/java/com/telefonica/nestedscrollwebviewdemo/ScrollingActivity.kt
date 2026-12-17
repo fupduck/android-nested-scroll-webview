@@ -5,11 +5,7 @@ import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AppCompatActivity
 import android.view.Menu
 import android.view.MenuItem
-import android.view.ViewGroup
 import android.webkit.WebView
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
 import com.google.android.material.behavior.HideViewOnScrollBehavior
 import com.telefonica.nestedscrollwebviewdemo.databinding.ActivityScrollingBinding
 
