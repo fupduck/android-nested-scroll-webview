@@ -366,7 +366,7 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
                             }
                         }
                         if (!mEdgeGlowTop.isFinished() || !mEdgeGlowBottom.isFinished()) {
-                            ViewCompat.postInvalidateOnAnimation(this);
+                            this.postInvalidateOnAnimation();
                             clearVelocityTracker = false;
                         }
                     }
@@ -392,7 +392,7 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
                             }
                         }
                         if (!mEdgeGlowLeft.isFinished() || !mEdgeGlowRight.isFinished()) {
-                            ViewCompat.postInvalidateOnAnimation(this);
+                            this.postInvalidateOnAnimation();
                             clearVelocityTracker = false;
                         }
                     }
@@ -554,7 +554,7 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
         }
 
         if (!mScroller.isFinished()) {
-            ViewCompat.postInvalidateOnAnimation(this);
+            this.postInvalidateOnAnimation();
         } else {
             stopNestedScroll(ViewCompat.TYPE_NON_TOUCH);
         }
@@ -731,7 +731,7 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
         startNestedScrollForDelta(velocityX, velocityY, ViewCompat.TYPE_NON_TOUCH);
         mLastScrollerX = getScrollX();
         mLastScrollerY = getScrollY();
-        ViewCompat.postInvalidateOnAnimation(this);
+        this.postInvalidateOnAnimation();
     }
 
     private void startNestedScrollForDelta(int deltaX, int deltaY, int type) {
