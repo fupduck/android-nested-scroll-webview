@@ -6,7 +6,14 @@ import androidx.appcompat.app.AppCompatActivity
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.WebView
+import androidx.activity.enableEdgeToEdge
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.marginBottom
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import com.google.android.material.behavior.HideViewOnScrollBehavior
 import com.telefonica.nestedscrollwebviewdemo.databinding.ActivityScrollingBinding
 
@@ -17,7 +24,6 @@ class ScrollingActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         binding = ActivityScrollingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -46,6 +52,20 @@ class ScrollingActivity : AppCompatActivity() {
                 domStorageEnabled = true
             }
             loadUrl(SCROLLABLE_WEB_CONTENT_URL)
+        }
+        val appbarHeight = binding.appBar.height
+        ViewCompat.setOnApplyWindowInsetsListener(binding.appBar) { v, windowInsets ->
+            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars())
+            v.updatePadding(top = appbarHeight + insets.top)
+            WindowInsetsCompat.CONSUMED
+        }
+        val bottomFabMarginBottom = binding.bottomFab.marginBottom
+        ViewCompat.setOnApplyWindowInsetsListener(binding.bottomFab) { v, windowInsets ->
+            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars())
+            v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                bottomMargin = bottomFabMarginBottom +  insets.bottom
+            }
+            WindowInsetsCompat.CONSUMED
         }
     }
 
