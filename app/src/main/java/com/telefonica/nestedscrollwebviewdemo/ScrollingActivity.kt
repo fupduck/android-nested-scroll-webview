@@ -50,6 +50,7 @@ class ScrollingActivity : AppCompatActivity() {
             with(settings) {
                 javaScriptEnabled = true
                 domStorageEnabled = true
+                useWideViewPort = true
             }
             loadUrl(SCROLLABLE_WEB_CONTENT_URL)
         }
