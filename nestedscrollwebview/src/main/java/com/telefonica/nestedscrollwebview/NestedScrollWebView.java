@@ -277,6 +277,7 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
                 int deltaY = mLastMotionY - y;
                 int deltaX = mLastMotionX - x;
                 deltaY -= releaseVerticalGlow(deltaY, ev.getX(activePointerIndex));
+                deltaX -= releaseHorizontalGlow(deltaX, ev.getY(activePointerIndex));
                 if (!mIsBeingDragged && Math.abs(deltaY) > mTouchSlop) {
                     final ViewParent parent = getParent();
                     if (parent != null) {
@@ -599,6 +600,29 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
         return pixelsConsumed;
     }
 
+    private int releaseHorizontalGlow(int deltaX, float y) {
+        float consumed = 0;
+        float displacement = y / getHeight();
+        float pullDistance = (float) deltaX / getWidth();
+        if (EdgeEffectCompat.getDistance(mEdgeGlowLeft) != 0) {
+            consumed = -EdgeEffectCompat.onPullDistance(mEdgeGlowLeft, -pullDistance,
+                    1 - displacement);
+            if (EdgeEffectCompat.getDistance(mEdgeGlowLeft) == 0) {
+                mEdgeGlowLeft.onRelease();
+            }
+        } else if (EdgeEffectCompat.getDistance(mEdgeGlowRight) != 0) {
+            consumed = EdgeEffectCompat.onPullDistance(mEdgeGlowRight, pullDistance, displacement);
+            if (EdgeEffectCompat.getDistance(mEdgeGlowRight) == 0) {
+                mEdgeGlowRight.onRelease();
+            }
+        }
+        int pixelsConsumed = Math.round(consumed * getWidth());
+        if (pixelsConsumed != 0) {
+            invalidate();
+        }
+        return pixelsConsumed;
+    }
+
     @SuppressWarnings({"SameParameterValue", "unused"})
     boolean overScrollByCompat(int deltaX, int deltaY,
                                int scrollX, int scrollY,
@@ -664,6 +688,10 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
             mEdgeGlowTop.onAbsorb(velocityY);
         } else if (EdgeEffectCompat.getDistance(mEdgeGlowBottom) != 0) {
             mEdgeGlowBottom.onAbsorb(-velocityY);
+        } else if (EdgeEffectCompat.getDistance(mEdgeGlowLeft) != 0) {
+            mEdgeGlowLeft.onAbsorb(velocityX);
+        } else if (EdgeEffectCompat.getDistance(mEdgeGlowRight) != 0) {
+            mEdgeGlowRight.onAbsorb(-velocityX);
         } else {
             consumed = false;
         }
@@ -724,6 +752,8 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
 
         mEdgeGlowTop.onRelease();
         mEdgeGlowBottom.onRelease();
+        mEdgeGlowLeft.onRelease();
+        mEdgeGlowRight.onRelease();
     }
 
     private void recycleVelocityTracker() {
