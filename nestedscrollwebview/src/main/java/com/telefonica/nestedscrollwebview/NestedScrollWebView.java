@@ -111,28 +111,24 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
 
     private OverScroller mScroller;
 
-    /** @hide */
     @SuppressWarnings("NotNullFieldNotInitialized")
     @RestrictTo(LIBRARY)
     @VisibleForTesting
     @NonNull
     public EdgeEffect mEdgeGlowTop;
 
-    /** @hide */
     @SuppressWarnings("NotNullFieldNotInitialized")
     @RestrictTo(LIBRARY)
     @VisibleForTesting
     @NonNull
     public EdgeEffect mEdgeGlowBottom;
 
-    /** @hide */
     @SuppressWarnings("NotNullFieldNotInitialized")
     @RestrictTo(LIBRARY)
     @VisibleForTesting
     @NonNull
     public EdgeEffect mEdgeGlowLeft;
 
-    /** @hide */
     @SuppressWarnings("NotNullFieldNotInitialized")
     @RestrictTo(LIBRARY)
     @VisibleForTesting
