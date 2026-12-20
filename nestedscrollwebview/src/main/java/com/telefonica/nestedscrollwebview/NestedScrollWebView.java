@@ -910,11 +910,11 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
     }
 
     private int getVerticalScrollRange() {
-        return computeVerticalScrollRange();
+        return Math.max(0, computeVerticalScrollRange() - computeVerticalScrollExtent());
     }
 
     private int getHorizontalScrollRange() {
-        return computeHorizontalScrollRange();
+        return Math.max(0, computeHorizontalScrollRange() - computeHorizontalScrollExtent());
     }
 
     /* Extra functionalities */
