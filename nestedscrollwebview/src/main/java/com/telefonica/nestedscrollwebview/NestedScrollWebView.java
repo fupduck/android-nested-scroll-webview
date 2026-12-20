@@ -17,6 +17,7 @@ package com.telefonica.nestedscrollwebview;
 
 import static androidx.annotation.RestrictTo.Scope.LIBRARY;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
@@ -1080,6 +1081,7 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
     }
 
     @Override
+    @SuppressLint("ClickableViewAccessibility")
     public boolean onTouchEvent(MotionEvent event) {
         if (event.getPointerCount() > 1) {
             mIsBeingDragged = false;

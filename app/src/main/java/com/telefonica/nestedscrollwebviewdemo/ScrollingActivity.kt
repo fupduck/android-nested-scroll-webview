@@ -5,6 +5,7 @@ import com.google.android.material.snackbar.Snackbar
 import androidx.appcompat.app.AppCompatActivity
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
 import android.webkit.WebView
 import com.google.android.material.behavior.HideViewOnScrollBehavior
 import com.telefonica.nestedscrollwebviewdemo.databinding.ActivityScrollingBinding
@@ -39,6 +40,7 @@ class ScrollingActivity : AppCompatActivity() {
         }
         WebView.setWebContentsDebuggingEnabled(true)
         binding.webView.apply {
+            overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
             with(settings) {
                 javaScriptEnabled = true
                 domStorageEnabled = true
