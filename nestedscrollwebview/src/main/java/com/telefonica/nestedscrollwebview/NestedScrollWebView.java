@@ -545,7 +545,9 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
             }
         }
 
-        if (unconsumedX != 0 && unconsumedY != 0) {
+        final boolean horizontalScrollDone = unconsumedX != 0 || mScroller.getCurrX() == mScroller.getFinalX();
+        final boolean verticalScrollDone = unconsumedY != 0 || mScroller.getCurrY() == mScroller.getFinalY();
+        if (horizontalScrollDone && verticalScrollDone) {
             abortAnimatedScroll();
         }
 
