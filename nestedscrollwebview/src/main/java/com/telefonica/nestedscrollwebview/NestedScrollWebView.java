@@ -19,6 +19,7 @@ import static androidx.annotation.RestrictTo.Scope.LIBRARY;
 
 import android.content.Context;
 import android.content.res.TypedArray;
+import android.graphics.Canvas;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -915,6 +916,98 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
 
     private int getHorizontalScrollRange() {
         return Math.max(0, computeHorizontalScrollRange() - computeHorizontalScrollExtent());
+    }
+
+    @SuppressWarnings("SuspiciousNameCombination")
+    @Override
+    public void draw(@NonNull Canvas canvas) {
+        super.draw(canvas);
+        if (mEdgeGlowTop.isFinished()
+                && mEdgeGlowBottom.isFinished()
+                && mEdgeGlowLeft.isFinished()
+                && mEdgeGlowRight.isFinished())
+        {
+            return;
+        }
+
+        final int scrollX = getScrollX();
+        final int scrollY = getScrollY();
+        int width = getWidth();
+        int height = getHeight();
+        int paddingLeft = 0;
+        int paddingTop = 0;
+        if (getClipToPadding()) {
+            paddingLeft = getPaddingLeft();
+            paddingTop = getPaddingTop();
+            width -= paddingLeft + getPaddingRight();
+            height -= paddingTop + getPaddingBottom();
+        }
+        final int xLeft = scrollX + paddingLeft;
+        final int yTop = scrollY + paddingTop;
+
+        if (!mEdgeGlowTop.isFinished()) {
+            drawEdgeEffect(
+                    canvas,
+                    mEdgeGlowTop,
+                    xLeft,
+                    Math.min(0, scrollY) + paddingTop,
+                    0f,
+                    width,
+                    height
+            );
+        }
+        if (!mEdgeGlowBottom.isFinished()) {
+            drawEdgeEffect(
+                    canvas,
+                    mEdgeGlowBottom,
+                    xLeft + width,
+                    Math.max(getVerticalScrollRange(), scrollY) + paddingTop + height,
+                    180f,
+                    width,
+                    height
+            );
+        }
+        if (!mEdgeGlowLeft.isFinished()) {
+            drawEdgeEffect(
+                    canvas,
+                    mEdgeGlowLeft,
+                    Math.min(0, scrollX) + paddingLeft,
+                    yTop + height,
+                    270f,
+                    height,
+                    width
+            );
+        }
+        if (!mEdgeGlowRight.isFinished()) {
+            drawEdgeEffect(
+                    canvas,
+                    mEdgeGlowRight,
+                    Math.max(getHorizontalScrollRange(), scrollX) + paddingLeft + width,
+                    yTop,
+                    90f,
+                    height,
+                    width
+            );
+        }
+    }
+
+    private void drawEdgeEffect(
+            @NonNull Canvas canvas,
+            @NonNull EdgeEffect edgeEffect,
+            int translateX,
+            int translateY,
+            float rotationDegrees,
+            int edgeWidth,
+            int edgeHeight
+    ) {
+        final int restoreCount = canvas.save();
+        canvas.translate(translateX, translateY);
+        canvas.rotate(rotationDegrees);
+        edgeEffect.setSize(edgeWidth, edgeHeight);
+        if (edgeEffect.draw(canvas)) {
+            this.postInvalidateOnAnimation();
+        }
+        canvas.restoreToCount(restoreCount);
     }
 
     /* Extra functionalities */
