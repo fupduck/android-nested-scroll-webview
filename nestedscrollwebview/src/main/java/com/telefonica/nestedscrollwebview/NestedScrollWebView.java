@@ -185,7 +185,7 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
     private NestedScrollingChildHelper mChildHelper;
 
     // NestedScrollView constructor
-    public void initNestedScrollView(@NonNull Context context, @Nullable AttributeSet attrs/*, int defStyleAttr*/) {
+    public void initNestedScrollView(@NonNull Context context, @Nullable AttributeSet attrs) {
         mEdgeGlowTop = EdgeEffectCompat.create(context, attrs);
         mEdgeGlowBottom = EdgeEffectCompat.create(context, attrs);
         mEdgeGlowLeft = EdgeEffectCompat.create(context, attrs);
@@ -193,21 +193,10 @@ public class NestedScrollWebView extends WebView implements NestedScrollingChild
 
         initScrollView();
 
-        /*
-        final TypedArray a = context.obtainStyledAttributes(
-        		attrs, SCROLLVIEW_STYLEABLE, defStyleAttr, 0);
-
-        setFillViewport(a.getBoolean(0, false));
-
-        a.recycle();
-        */
-
         mChildHelper = new NestedScrollingChildHelper(this);
 
         // ...because why else would you be using this widget?
         setNestedScrollingEnabled(true);
-
-        // ViewCompat.setAccessibilityDelegate(getView(), ACCESSIBILITY_DELEGATE);
     }
 
     private void initScrollView() {
